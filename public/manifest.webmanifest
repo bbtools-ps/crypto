@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Crypto Ciphers",
+  "short_name": "Crypto",
+  "description": "Encode and decode messages with a collection of classic ciphers.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1976d2",
+  "icons": [
+    {
+      "src": "/icons/crypto-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/crypto-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

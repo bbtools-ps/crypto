@@ -25,8 +25,11 @@ export const links: Route.LinksFunction = () => [
   { rel: "stylesheet", href: stylesheet },
   {
     rel: "icon",
-    href: "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔑</text></svg>",
+    href: "/favicon.png",
+    type: "image/png",
   },
+  { rel: "manifest", href: "/manifest.webmanifest" },
+  { rel: "apple-touch-icon", href: "/icons/crypto-192.png" },
 ];
 
 // eslint-disable-next-line react-refresh/only-export-components
@@ -34,6 +37,12 @@ export const meta: Route.MetaFunction = () => [
   { title: "Crypto" },
   { name: "description", content: "A small collection of ciphers" },
   { name: "author", content: "Bogdan Bogdanovic" },
+  { name: "application-name", content: "Crypto" },
+  { name: "theme-color", content: "#1976d2" },
+  { name: "mobile-web-app-capable", content: "yes" },
+  { name: "apple-mobile-web-app-capable", content: "yes" },
+  { name: "apple-mobile-web-app-title", content: "Crypto" },
+  { name: "apple-mobile-web-app-status-bar-style", content: "default" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
