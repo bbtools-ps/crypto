@@ -7,8 +7,8 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
-import DOMPurify from "dompurify";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { setSanitizedHTML } from "~/utils/sanitizeHTML";
 import CopyButton from "../CopyButton/CopyButton";
 
 interface IProps {
@@ -27,7 +27,22 @@ export default function InputOutput({
   onReset,
 }: IProps) {
   const isDesktop = useMediaQuery("(min-width:37.5em)");
-  const ref = useRef<HTMLInputElement>(null);
+  const ref = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+
+    if (!element) {
+      return;
+    }
+
+    let cancelled = false;
+    void setSanitizedHTML(element, outputValue, () => cancelled);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [outputValue]);
 
   const handleCopy = async () => {
     const value = ref.current?.textContent || "";
@@ -66,13 +81,9 @@ export default function InputOutput({
               </Typography>
               <Typography
                 variant="body1"
-                dangerouslySetInnerHTML={{
-                  __html: DOMPurify.sanitize(`<span
                 aria-labelledby="outputValue"
-                role="textbox"
                 aria-readonly
-              >${outputValue}</span>`),
-                }}
+                role="textbox"
                 sx={{
                   minHeight: "3rem",
                   padding: ".5rem",

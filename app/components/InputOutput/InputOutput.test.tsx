@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vite-plus/test";
 import InputOutput from "./InputOutput";
@@ -36,7 +36,7 @@ describe("<InputOutput/>", () => {
     );
   });
 
-  it("should render the 'Output' value when it is passed as a prop", () => {
+  it("should render the 'Output' value when it is passed as a prop", async () => {
     const testValue = "test";
     render(
       <InputOutput
@@ -47,7 +47,9 @@ describe("<InputOutput/>", () => {
       />
     );
 
-    expect(screen.getByLabelText(/output/i)).toHaveTextContent(testValue);
+    await waitFor(() =>
+      expect(screen.getByLabelText(/output/i)).toHaveTextContent(testValue)
+    );
   });
 
   it("should call the 'onInputChange' function when typing into the 'Input' value", async () => {
