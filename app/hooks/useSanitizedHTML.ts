@@ -123,7 +123,6 @@ export function useSanitizedHTML<T extends HTMLElement>({
             attributes: SANITIZER_ATTRIBUTES,
           },
         });
-        openExternalLinksInNewTab(element);
       } else {
         const DOMPurify = await loadDOMPurify();
 
@@ -136,8 +135,9 @@ export function useSanitizedHTML<T extends HTMLElement>({
           ALLOW_DATA_ATTR: false,
           KEEP_CONTENT: false,
         });
-        openExternalLinksInNewTab(element);
       }
+
+      openExternalLinksInNewTab(element);
     })();
 
     return () => {
