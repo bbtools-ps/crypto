@@ -90,12 +90,21 @@ function loadDOMPurify() {
   return domPurifyPromise;
 }
 
-interface UseSanitizedHTMLOptions<T extends Element> {
+function openExternalLinksInNewTab(element: HTMLElement) {
+  for (const anchor of element.querySelectorAll("a[href]")) {
+    if (/^https?:\/\//i.test(anchor.getAttribute("href") || "")) {
+      anchor.setAttribute("target", "_blank");
+      anchor.setAttribute("rel", "noopener noreferrer");
+    }
+  }
+}
+
+interface UseSanitizedHTMLOptions<T extends HTMLElement> {
   ref: RefObject<T | null>;
   html: string;
 }
 
-export function useSanitizedHTML<T extends Element>({
+export function useSanitizedHTML<T extends HTMLElement>({
   ref,
   html,
 }: UseSanitizedHTMLOptions<T>) {
@@ -114,6 +123,7 @@ export function useSanitizedHTML<T extends Element>({
             attributes: SANITIZER_ATTRIBUTES,
           },
         });
+        openExternalLinksInNewTab(element);
       } else {
         const DOMPurify = await loadDOMPurify();
 
@@ -126,6 +136,7 @@ export function useSanitizedHTML<T extends Element>({
           ALLOW_DATA_ATTR: false,
           KEEP_CONTENT: false,
         });
+        openExternalLinksInNewTab(element);
       }
     })();
 
