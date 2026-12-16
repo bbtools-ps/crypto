@@ -7,8 +7,8 @@ import {
   Typography,
   useMediaQuery,
 } from "@mui/material";
-import { useEffect, useRef } from "react";
-import { setSanitizedHTML } from "~/utils/sanitizeHTML";
+import { useRef } from "react";
+import { useSanitizedHTML } from "~/hooks/useSanitizedHTML";
 import CopyButton from "../CopyButton/CopyButton";
 
 interface IProps {
@@ -29,20 +29,7 @@ export default function InputOutput({
   const isDesktop = useMediaQuery("(min-width:37.5em)");
   const ref = useRef<HTMLParagraphElement>(null);
 
-  useEffect(() => {
-    const element = ref.current;
-
-    if (!element) {
-      return;
-    }
-
-    let cancelled = false;
-    void setSanitizedHTML(element, outputValue, () => cancelled);
-
-    return () => {
-      cancelled = true;
-    };
-  }, [outputValue]);
+  useSanitizedHTML({ ref, html: outputValue });
 
   const handleCopy = async () => {
     const value = ref.current?.textContent || "";
