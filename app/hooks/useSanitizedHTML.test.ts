@@ -22,32 +22,29 @@ describe("useSanitizedHTML", () => {
 
     renderHook(() => useSanitizedHTML({ ref, html: "<strong>safe</strong>" }));
 
-    expect(setHTML).toHaveBeenCalledWith("<strong>safe</strong>");
+    expect(setHTML).toHaveBeenCalledWith("<strong>safe</strong>", {
+      sanitizer: {
+        attributes: expect.arrayContaining(["class", "href", "src"]),
+        elements: expect.arrayContaining(["a", "img", "strong"]),
+      },
+    });
     expect(factory).not.toHaveBeenCalled();
   });
 
-  it("loads DOMPurify when the native API is unavailable", async () => {
-    const sanitize = vi.fn(() => "<strong>safe</strong>");
-    const factory = vi.fn(() => ({
-      default: { sanitize } as unknown as DOMPurify,
-    }));
-    vi.doMock("dompurify", factory);
+  it("sanitizes the resulting HTML with DOMPurify when the native API is unavailable", async () => {
     const { useSanitizedHTML } = await import("./useSanitizedHTML");
     const element = document.createElement("div");
     const ref = { current: element } as RefObject<HTMLDivElement>;
-    const html = '<strong>safe</strong><img src="x" onerror="alert(1)">';
+    const html =
+      '<strong>safe</strong><img src="x" onerror="alert(1)"><script>alert(1)</script>';
 
     renderHook(() => useSanitizedHTML({ ref, html }));
 
-    await waitFor(() =>
-      expect(element.innerHTML).toBe("<strong>safe</strong>")
-    );
-    expect(factory).toHaveBeenCalledOnce();
-    expect(sanitize).toHaveBeenCalledWith(html, {
-      ALLOW_ARIA_ATTR: false,
-      ALLOW_DATA_ATTR: false,
-      KEEP_CONTENT: false,
+    await waitFor(() => {
+      expect(element.innerHTML).toBe('<strong>safe</strong><img src="x">');
     });
+    expect(element.querySelector("script")).toBeNull();
+    expect(element.querySelector("img")).not.toHaveAttribute("onerror");
   });
 
   it("does not apply stale HTML after the value changes", async () => {
