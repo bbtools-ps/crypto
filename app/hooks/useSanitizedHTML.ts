@@ -104,6 +104,16 @@ interface UseSanitizedHTMLOptions<T extends HTMLElement> {
   html: string;
 }
 
+/**
+ * Sanitizes untrusted HTML and injects it into the element referenced by `ref`.
+ *
+ * Uses the native `Element.setHTML` sanitizer when available and otherwise falls
+ * back to a lazily loaded DOMPurify. After insertion, external links are forced
+ * to open in a new tab with `rel="noopener noreferrer"`.
+ *
+ * @param ref Ref to the element that receives the sanitized HTML.
+ * @param html Untrusted HTML to sanitize before rendering.
+ */
 export function useSanitizedHTML<T extends HTMLElement>({
   ref,
   html,
